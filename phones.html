@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="sybD0Kbu6wA6PWpxjOVayrVaIrQyCyFYkILXDP2znVA" />
+  <meta name="description"
+    content="Browse brand new and UK-used phones at ASME Gadgets — iPhone, Samsung, Tecno, Infinix and more. Best prices in Ede, Osun State." />
+  <meta name="keywords"
+    content="buy iPhone Nigeria, Samsung Galaxy Ede, UK used phones, brand new phones, Tecno, Infinix, ASME Gadgets phones" />
+  <meta name="author" content="ASME Gadgets" />
+  <title>Phones — ASME Gadgets | Brand New &amp; UK Used</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/phones.css" />
+    <link rel="shortcut icon" href="logo/asme.jpg" type="image/jpg">
+</head>
+
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" role="status" aria-label="Loading">
+    <div class="loader-ring"></div>
+    <p class="loader-text">ASME Gadgets</p>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="ASME Gadgets home">
+      <div class="logo-icon" aria-hidden="true"><img src="logo/asme.jpg" alt="ASME Gadgets Logo"></div>
+      <div class="logo-text">ASME <span>Gadgets</span></div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="phones.html" class="active" aria-current="page">Phones</a></li>
+      <li><a href="swap.html">Swap</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="phones.html" class="nav-cta">Get a Phone</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- Page Banner -->
+    <section class="page-hero" aria-label="Phones page banner">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="hero-eyebrow">Our Collection</p>
+        <h1 class="page-hero-title">Find Your <span class="gold">Perfect Phone</span></h1>
+        <p class="page-hero-sub">
+          Brand new &amp; UK-used smartphones — all quality-checked, all at the best prices in Ede, Osun State.
+        </p>
+      </div>
+    </section>
+
+    <!-- Shop: Filters + Grid -->
+    <section class="section shop-section" aria-label="Phone catalogue">
+      <div class="shop-layout">
+
+        <!-- LEFT: Filter Sidebar -->
+        <aside class="filter-sidebar" aria-label="Filter phones">
+
+          <button class="filter-toggle" id="filter-toggle" aria-expanded="false">
+            &#9776; Filter Phones
+          </button>
+
+          <div class="filter-panel" id="filter-panel">
+
+            <div class="filter-header">
+              <h2 class="filter-title">Filters</h2>
+              <button class="clear-filters" id="clear-filters">Clear All</button>
+            </div>
+
+            <!-- Condition -->
+            <div class="filter-group">
+              <h3 class="filter-group-title">Condition</h3>
+              <label class="filter-option">
+                <input type="radio" name="condition" value="all" checked />
+                <span class="filter-label">All Phones</span>
+                <span class="filter-count" id="count-all">16</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="condition" value="new" />
+                <span class="filter-label">Brand New</span>
+                <span class="filter-count" id="count-new">10</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="condition" value="used" />
+                <span class="filter-label">UK Used</span>
+                <span class="filter-count" id="count-used">6</span>
+              </label>
+            </div>
+
+            <!-- Brand -->
+            <div class="filter-group">
+              <h3 class="filter-group-title">Brand</h3>
+              <label class="filter-option">
+                <input type="checkbox" name="brand" value="Apple" />
+                <span class="filter-label">Apple (iPhone)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="brand" value="Samsung" />
+                <span class="filter-label">Samsung</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="brand" value="Tecno" />
+                <span class="filter-label">Tecno</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="brand" value="Infinix" />
+                <span class="filter-label">Infinix</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="brand" value="Google" />
+                <span class="filter-label">Google</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="brand" value="Xiaomi" />
+                <span class="filter-label">Xiaomi</span>
+              </label>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-group">
+              <h3 class="filter-group-title">Price Range</h3>
+              <div class="price-slider-wrap">
+                <input type="range" id="price-slider" min="0" max="2000000"
+                  step="50000" value="2000000" aria-label="Maximum price" />
+                <div class="price-display">
+                  <span>&#8358;0</span>
+                  <span id="price-max-display">&#8358;2,000,000</span>
+                </div>
+              </div>
+              <div class="price-presets">
+                <button class="price-preset" data-max="200000">Under &#8358;200k</button>
+                <button class="price-preset" data-max="500000">Under &#8358;500k</button>
+                <button class="price-preset" data-max="1000000">Under &#8358;1M</button>
+                <button class="price-preset" data-max="2000000">Any Price</button>
+              </div>
+            </div>
+
+            <!-- Sort -->
+            <div class="filter-group">
+              <h3 class="filter-group-title">Sort By</h3>
+              <label class="filter-option">
+                <input type="radio" name="sort" value="default" checked />
+                <span class="filter-label">Default</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="sort" value="price-low" />
+                <span class="filter-label">Price: Low to High</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="sort" value="price-high" />
+                <span class="filter-label">Price: High to Low</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="sort" value="name-az" />
+                <span class="filter-label">Name: A to Z</span>
+              </label>
+            </div>
+
+          </div><!-- end filter-panel -->
+        </aside>
+
+        <!-- RIGHT: Search + Grid -->
+        <div class="shop-content">
+
+          <div class="search-bar-wrap">
+            <label for="search-input" class="sr-only">Search phones</label>
+            <input type="search" id="search-input" class="search-input"
+              placeholder="&#128269; Search e.g. iPhone 15, Samsung S24..."
+              aria-label="Search phones" />
+            <span class="result-count" id="result-count">Showing 16 phones</span>
+          </div>
+
+          <div class="active-filters" id="active-filters" aria-live="polite"></div>
+
+          <div class="phones-grid" id="phones-grid" aria-label="Phone products"></div>
+
+          <div class="no-results" id="no-results" style="display:none;">
+            <div class="no-results-icon">&#128241;</div>
+            <h3>No phones found</h3>
+            <p>Try changing your search or adjusting the filters.</p>
+            <button class="btn-primary" id="reset-btn">&#10006; Clear Filters</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone Detail Modal -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true"
+      aria-labelledby="modal-name" style="display:none;">
+      <div class="modal-box">
+        <button class="modal-close" id="modal-close" aria-label="Close phone details">&#10006;</button>
+        <div class="modal-content">
+          <div class="modal-image">
+            <div id="modal-emoji" style="font-size:140px;line-height:1;user-select:none;"></div>
+            <span class="card-badge" id="modal-badge"></span>
+          </div>
+          <div class="modal-details">
+            <p class="card-brand" id="modal-brand"></p>
+            <h2 id="modal-name" class="modal-phone-name"></h2>
+            <div class="modal-price" id="modal-price"></div>
+            <ul class="modal-specs" id="modal-specs"></ul>
+            <p class="modal-desc" id="modal-desc"></p>
+            <div class="modal-actions">
+              <a href="#" class="btn-primary" id="modal-whatsapp" target="_blank" rel="noopener">
+                &#128172; Order on WhatsApp
+              </a>
+              <a href="swap.html" class="btn-secondary">&#8652; Swap for This</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Strip -->
+    <section class="cta-section" aria-labelledby="phones-cta">
+      <h2 id="phones-cta">Can't Find What You're <span class="gold">Looking For?</span></h2>
+      <p>We stock new models regularly. Send us a WhatsApp message and we'll find your perfect phone.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/2349050106562" class="btn-primary" target="_blank" rel="noopener">
+          &#128172; Chat on WhatsApp
+        </a>
+        <a href="swap.html" class="btn-secondary">&#8652; Swap Your Phone</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">ASME <span>Gadgets</span></div>
+        <p>Nigeria's trusted phone store in Ede, Osun State.</p>
+        <div class="social-links">
+          <a href="https://wa.me/2349050106562" class="social-link" aria-label="WhatsApp">&#128172;</a>
+          <a href="https://snapchat.com/t/aw3tGjUo" class="social-link" aria-label="Snapchat">&#128247;</a>
+          <a href="#" class="social-link" aria-label="Facebook">&#128100;</a>
+          <a href="https://www.tiktok.com/@asmegadget?_r=1&_t=ZS-97dwinqBU3Q" class="social-link" aria-label="TikTok">&#127926;</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="phones.html">All Phones</a></li>
+          <li><a href="swap.html">Phone Swap</a></li>
+          <li><a href="accessories.html">Accessories</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="phones.html">Brand New Phones</a></li>
+          <li><a href="phones.html">UK Used Phones</a></li>
+          <li><a href="accessories.html">Chargers &amp; Cables</a></li>
+          <li><a href="accessories.html">Phone Cases</a></li>
+          <li><a href="accessories.html">AirPods &amp; Audio</a></li>
+          <li><a href="accessories.html">Smartwatches</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span class="icon">&#128205;</span>
+          <span>08 OGO-OLUWA, Omidele Junior Bread junction, behind ILORI COLLEGE, Ede, Osun State, Nigeria</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">&#128222;</span>
+          <a href="tel:+2349050106562">+234 905 010 6562</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">&#128140;</span>
+          <a href="mailto:lukmansamad756@gmail.com">lukmansamad756@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <span class="gold">ASME Gadgets</span>. All rights reserved.</p>
+      <p>Designed & Developed by OlaTech.</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top">&#8679;</button>
+
+  <script src="js/script.js"></script>
+  <script src="js/phones.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* ============================================================
+   ASME GADGETS — Contact Page Stylesheet (css/contact.css)
+   Styles:
+     - Contact info cards
+     - Contact form
+     - Google Maps embed wrapper
+     - Business hours table
+     - WhatsApp floating button
+   ============================================================ */
+
+/* ---------- Contact Layout: Form + Info ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ---------- Contact Form Box ---------- */
+.contact-form-box {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+}
+
+/* Reuse swap form field styles — same classes */
+/* (form-group, form-control, btn-submit etc. already defined in swap.css
+   We include swap.css OR redefine the essentials here) */
+
+/* Field label */
+.contact-form-box .form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.contact-form-box .form-group {
+  margin-bottom: 20px;
+}
+
+.required { color: #ff4444; margin-left: 3px; }
+
+/* Inputs */
+.contact-form-box .form-control {
+  width: 100%;
+  background: var(--black);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 14px;
+  font-family: inherit;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact-form-box .form-control::placeholder { color: #555; }
+
+.contact-form-box .form-control:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.1);
+}
+
+.contact-form-box .form-control.error {
+  border-color: #ff4444;
+}
+
+/* Subject select dropdown arrow */
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9a227' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-color: var(--black);
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+select.form-control option {
+  background: var(--dark);
+  color: var(--white);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.field-error {
+  font-size: 11px;
+  color: #ff4444;
+  margin-top: 5px;
+  display: none;
+}
+.field-error.visible { display: block; }
+
+/* Two inputs side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Submit button */
+.btn-submit {
+  width: 100%;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 16px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+.btn-submit:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,162,39,0.3);
+}
+
+.btn-submit.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-note {
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+/* Form success state */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 48px 24px;
+}
+.form-success.visible { display: block; }
+
+.success-icon { font-size: 56px; margin-bottom: 20px; }
+.form-success h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+.form-success p  { font-size: 14px; color: var(--gray); margin-bottom: 28px; line-height: 1.7; }
+
+/* ---------- Right Info Panel ---------- */
+.contact-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Individual contact info card */
+.contact-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.contact-card:hover {
+  border-color: rgba(201,162,39,0.4);
+  transform: translateX(4px); /* slides right slightly on hover */
+}
+
+.contact-card-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(201,162,39,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-card-text h4 {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 5px;
+}
+
+.contact-card-text a,
+.contact-card-text p {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.6;
+  transition: color var(--transition);
+}
+
+.contact-card-text a:hover {
+  color: var(--gold);
+}
+
+/* ---------- Business Hours ---------- */
+.hours-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.hours-card h4 {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}
+
+.hours-day {
+  color: var(--gray);
+}
+
+.hours-time {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Highlight today's row */
+.hours-row.today {
+  background: rgba(201,162,39,0.06);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+}
+
+.hours-row.today .hours-day {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* "Open Now" green badge */
+.open-badge {
+  background: rgba(37,211,102,0.12);
+  color: #25d366;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(37,211,102,0.3);
+  margin-left: 6px;
+}
+
+/* ---------- Google Maps Embed ---------- */
+.map-section {
+  padding: 0 5% 80px;
+}
+
+.map-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+/* Overlay with our store info on top of the map */
+.map-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  z-index: 10;
+  max-width: 260px;
+}
+
+.map-overlay h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--gold);
+}
+
+.map-overlay p {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* The actual map iframe */
+.map-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 400px;
+  border: none;
+  filter: grayscale(0.3) invert(0.9) hue-rotate(180deg); /* dark map style */
+}
+
+/* ---------- Social Media Strip ---------- */
+.social-strip {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 48px 5%;
+  border-top: 1px solid var(--border);
+}
+
+.social-big-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray);
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.social-big-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.social-big-link .icon {
+  font-size: 20px;
+}
+
+/* ---------- Floating WhatsApp Button ---------- */
+/* Always visible in the bottom-left corner */
+#whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 56px;
+  height: 56px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 500;
+  transition: transform var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+}
+
+#whatsapp-float:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+}
+
+/* Tooltip label next to the WhatsApp button */
+#whatsapp-float::before {
+  content: 'Chat with us!';
+  position: absolute;
+  left: 68px;
+  background: rgba(10,10,10,0.9);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#whatsapp-float:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Responsive: Contact Page ---------- */
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-box {
+    padding: 28px 20px;
+  }
+
+  .map-wrapper iframe {
+    height: 300px;
+  }
+
+  .map-overlay {
+    position: static;
+    border-radius: 0;
+    max-width: 100%;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+  }
+
+  #whatsapp-float {
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+}

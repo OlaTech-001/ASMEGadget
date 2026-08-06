@@ -1,0 +1,298 @@
+/* ============================================================
+   ASME GADGETS — About Us Page Stylesheet (css/about.css)
+   Styles:
+     - Story section (text + image side by side)
+     - Mission / Vision / Values cards
+     - Milestones / timeline
+     - Team cards
+   ============================================================ */
+
+/* ---------- Story Section — Two Column ---------- */
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* The big decorative image/graphic box on the right */
+.story-visual {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  aspect-ratio: 1;            /* keeps it square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large emoji inside the visual box */
+.story-visual .visual-emoji {
+  font-size: 120px;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative gold circle behind the emoji */
+.story-visual::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* Stats row inside the story text column */
+.story-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.story-stat {
+  text-align: center;
+}
+
+.story-stat-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -1px;
+  display: block;
+}
+
+.story-stat-label {
+  font-size: 11px;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ---------- Mission / Vision / Values Cards ---------- */
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mvv-card {
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+
+.mvv-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Each card gets a unique accent colour on the top border */
+.mvv-card.mission  { border-top: 3px solid var(--gold); background: var(--dark); }
+.mvv-card.vision   { border-top: 3px solid #4ea8de;    background: var(--dark); }
+.mvv-card.values   { border-top: 3px solid #25d366;    background: var(--dark); }
+
+.mvv-icon {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.mvv-card h3 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 10px;
+}
+
+.mvv-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+/* Values list inside the values card */
+.values-list {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.values-list li {
+  font-size: 13px;
+  color: #ccc;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.values-list li::before {
+  content: '✓';
+  color: #25d366;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ---------- Milestones / Timeline ---------- */
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+/* Connecting line */
+.milestones::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold), rgba(201,162,39,0.15));
+  z-index: 0;
+}
+
+.milestone-item {
+  text-align: center;
+  padding: 0 16px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Year bubble */
+.milestone-year {
+  width: 56px;
+  height: 56px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 900;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  border: 4px solid var(--black);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.milestone-item h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.milestone-item p {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* ---------- Team Section ---------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.team-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,162,39,0.4);
+}
+
+/* Avatar circle with initial */
+.team-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--black);
+  margin: 0 auto 18px;
+  border: 3px solid var(--gold);
+}
+
+.team-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.team-role {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.team-bio {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ---------- Responsive: About Page ---------- */
+@media (max-width: 900px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Put visual below text on mobile */
+  .story-visual {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .mvv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .milestones {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .milestones::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .milestones {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}

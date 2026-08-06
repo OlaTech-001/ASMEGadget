@@ -1,0 +1,220 @@
+/* ============================================================
+   ASME GADGETS — Accessories Page Stylesheet (css/accessories.css)
+   Styles:
+     - Category tab filter bar
+     - Accessories product grid
+     - Accessory card design
+   ============================================================ */
+
+/* ---------- Category Tab Filter Bar ---------- */
+.category-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;            /* wrap to next line on small screens */
+  margin-bottom: 40px;
+}
+
+/* Each category tab button */
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  color: var(--gray);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 30px;        /* fully rounded pill shape */
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition);
+  white-space: nowrap;
+}
+
+.cat-tab:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* The currently selected tab */
+.cat-tab.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+/* ---------- Accessories Grid ---------- */
+/* Slightly smaller min-width than phones so more cards fit per row */
+.accessories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Accessory Card ---------- */
+.acc-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition),
+              box-shadow var(--transition);
+  cursor: default;
+}
+
+.acc-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,162,39,0.15);
+}
+
+/* Product image area */
+.acc-image {
+  background: #111;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Emoji icon used as image placeholder */
+.acc-image .acc-emoji {
+  font-size: 80px;
+  line-height: 1;
+  user-select: none;
+  transition: transform var(--transition);
+}
+
+.acc-card:hover .acc-emoji {
+  transform: scale(1.1);
+}
+
+/* Category label badge on image */
+.acc-category-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.7);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(201,162,39,0.3);
+}
+
+/* "In Stock" / "Limited" tag */
+.acc-stock {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.acc-stock.in-stock {
+  background: rgba(37,211,102,0.15);
+  color: #25d366;
+  border: 1px solid rgba(37,211,102,0.3);
+}
+
+.acc-stock.limited {
+  background: rgba(255,165,0,0.15);
+  color: orange;
+  border: 1px solid rgba(255,165,0,0.3);
+}
+
+/* Text info below image */
+.acc-info {
+  padding: 16px;
+}
+
+.acc-brand {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.acc-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.acc-desc {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* Price + order button row */
+.acc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.acc-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+/* Small "Order" button on each card */
+.btn-order {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-order:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* No results message when category has no items */
+.acc-no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray);
+  display: none;
+  grid-column: 1 / -1; /* span all columns */
+}
+
+/* ---------- Responsive: Accessories ---------- */
+@media (max-width: 768px) {
+  .accessories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .accessories-grid {
+    grid-template-columns: 1fr;
+  }
+}

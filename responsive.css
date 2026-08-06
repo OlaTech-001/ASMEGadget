@@ -1,0 +1,219 @@
+/* ============================================================
+   ASME GADGETS — Responsive Stylesheet
+   Breakpoints:
+     1100px — compact desktop
+     900px  — small laptop / large tablet
+     768px  — tablet
+     480px  — large phone
+     360px  — small phone
+   ============================================================ */
+
+/* ---------- Compact desktop (≤ 1100px) ---------- */
+@media (max-width: 1100px) {
+  /* Reduce hero phone image size slightly */
+  .hero-phone {
+    width: 220px;
+  }
+
+  /* Tighten footer columns */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+/* ---------- Small laptop / large tablet (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  /* Stack nav links into a dropdown */
+  .nav-links {
+    display: none; /* hidden by default on mobile */
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 7px; /* directly below the navbar */
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+
+  
+
+  /* Show menu when JS adds .open class */
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* Each nav link takes full width */
+  .nav-links a {
+    padding: 14px 5%;
+    width: 100%;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* The CTA button in mobile nav */
+  .nav-links .nav-cta {
+    margin: 14px 5% 4px;
+    width: auto;
+    align-self: flex-start;
+    text-align: center;
+  }
+
+  /* Show hamburger button */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Make nav position: relative so the dropdown can be absolute inside it */
+  .navbar {
+    position: sticky;
+    flex-wrap: wrap;
+  }
+
+  /* Hero becomes stacked */
+  .hero {
+    min-height: auto;
+    padding: 60px 5% 80px;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-subtitle {
+    max-width: 100%;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  /* Hide the floating phone on small screens (clutter) */
+  .hero-image,
+  .hero-glow {
+    display: none;
+  }
+
+  /* Features strip: 2 columns */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Tablet (≤ 768px) ---------- */
+@media (max-width: 768px) {
+  /* Reduce section vertical padding */
+  .section {
+    padding: 60px 5%;
+  }
+
+  /* Section title smaller */
+  .section-title {
+    font-size: clamp(24px, 6vw, 36px);
+  }
+
+  /* Features strip: 1 column */
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phones grid: 2 columns */
+  .phones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Services: 2 columns */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reviews: 1 column */
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer: stack everything */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* CTA section heading */
+  .cta-section h2 {
+    font-size: clamp(24px, 6vw, 40px);
+  }
+}
+
+/* ---------- Large phone (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  /* One column for product cards */
+  .phones-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* One column for services */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Adjust hero stats to 2 per row */
+  .hero-stats {
+    gap: 24px;
+  }
+
+  /* Make buttons stack vertically */
+  .hero-buttons,
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    max-width: 320px;
+  }
+
+  /* Smaller back to top button, closer to edge */
+  #back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* ---------- Small phone (≤ 360px) ---------- */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-card {
+    width: 100%;
+    text-align: center;
+  }
+}

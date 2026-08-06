@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="google-site-verification" content="sybD0Kbu6wA6PWpxjOVayrVaIrQyCyFYkILXDP2znVA" />
+  <meta name="description" content="Contact ASME Gadgets in Ede, Osun State. Call, WhatsApp, email or visit us. We're open Monday to Saturday 9am–7pm." />
+  <meta name="keywords" content="contact ASME Gadgets, phone store Ede address, WhatsApp, email, directions" />
+  <meta name="author" content="ASME Gadgets" />
+  <title>Contact Us — ASME Gadgets | Ede, Osun State</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+    <link rel="shortcut icon" href="logo/asme.jpg" type="image/jpg">
+</head>
+<body>
+
+  <div id="loading-screen" role="status" aria-label="Loading">
+    <div class="loader-ring"></div>
+    <p class="loader-text">ASME Gadgets</p>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="ASME Gadgets home">
+      <div class="logo-icon" aria-hidden="true"><img src="logo/asme.jpg" alt="ASME Gadgets Logo"></div>
+      <div class="logo-text">ASME <span>Gadgets</span></div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="phones.html">Phones</a></li>
+      <li><a href="swap.html">Swap</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      <li><a href="phones.html" class="nav-cta">Get a Phone</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- Page Banner -->
+    <section class="page-hero" aria-label="Contact page banner">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="hero-eyebrow">Get in Touch</p>
+        <h1 class="page-hero-title">
+          We're Always <span class="gold">Here for You</span>
+        </h1>
+        <p class="page-hero-sub">
+          Have a question? Want to swap your phone? Need a specific model?
+          Reach out — we respond within hours, every day of the week.
+        </p>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------
+         CONTACT FORM + INFO PANEL
+         -------------------------------------------------------- -->
+    <section class="section" aria-label="Contact form and information">
+      <div class="contact-layout">
+
+        <!-- LEFT: Contact Form -->
+        <div class="contact-form-box reveal">
+
+          <div id="contact-form-box">
+            <h2 class="form-title" style="font-size:20px; font-weight:800; margin-bottom:6px;">Send Us a Message</h2>
+            <p class="form-subtitle" style="font-size:13px; color:var(--gray); margin-bottom:28px; line-height:1.6;">
+              Fill in the form and we'll reply via WhatsApp or call within 1–2 hours.
+              Fields marked <span style="color:#ff4444;">*</span> are required.
+            </p>
+
+            <form id="contact-form" novalidate>
+
+              <!-- Name + Phone row -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="c-name" class="form-control"
+                    placeholder="e.g. Basit Lukman"
+                    autocomplete="name" required aria-required="true"
+                    aria-describedby="c-name-error" />
+                  <span class="field-error" id="c-name-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="c-phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+                  <input type="tel" id="c-phone" class="form-control"
+                    placeholder="e.g. 09158687129"
+                    autocomplete="tel" required aria-required="true"
+                    aria-describedby="c-phone-error" />
+                  <span class="field-error" id="c-phone-error" role="alert"></span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="c-email">Email Address
+                  <em style="font-weight:400;font-style:italic;color:var(--gray);font-size:11px;">(optional)</em>
+                </label>
+                <input type="email" id="c-email" class="form-control"
+                  placeholder="e.g. yourname@gmail.com"
+                  autocomplete="email" aria-describedby="c-email-error" />
+                <span class="field-error" id="c-email-error" role="alert"></span>
+              </div>
+
+              <!-- Subject -->
+              <div class="form-group">
+                <label for="c-subject">Subject <span class="required" aria-hidden="true">*</span></label>
+                <select id="c-subject" class="form-control" required
+                  aria-required="true" aria-describedby="c-subject-error">
+                  <option value="">— What is this about? —</option>
+                  <option>I want to buy a phone</option>
+                  <option>I want to swap my phone</option>
+                  <option>I want to buy an accessory</option>
+                  <option>I need a phone repair</option>
+                  <option>I need pricing information</option>
+                  <option>I have a complaint or feedback</option>
+                  <option>General enquiry</option>
+                </select>
+                <span class="field-error" id="c-subject-error" role="alert"></span>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label for="c-message">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="c-message" class="form-control" rows="5"
+                  placeholder="Tell us what you need and we'll get back to you as quickly as possible..."
+                  required aria-required="true" aria-describedby="c-message-error"></textarea>
+                <span class="field-error" id="c-message-error" role="alert"></span>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-submit" id="contact-submit">
+                &#128172; Send Message via WhatsApp
+              </button>
+
+              <p class="form-note">
+                &#128274; Your information is only used to respond to your enquiry.
+                We never spam or share your details.
+              </p>
+
+            </form>
+          </div><!-- end #contact-form-box -->
+
+          <!-- Success State -->
+          <div class="form-success" id="contact-success" aria-live="polite">
+            <div class="success-icon">&#10004;&#65039;</div>
+            <h3>Message Sent!</h3>
+            <p>
+              We're opening WhatsApp so you can continue the conversation directly.
+              Expect a reply within <strong>1–2 hours</strong> during business hours.
+            </p>
+            <a href="https://wa.me/2349050106562" class="btn-primary"
+              target="_blank" rel="noopener"
+              style="display:inline-flex; align-items:center; gap:8px;">
+              &#128172; Open WhatsApp
+            </a>
+          </div>
+
+        </div><!-- end .contact-form-box -->
+
+
+        <!-- RIGHT: Info Panel -->
+        <div class="contact-info-panel reveal">
+
+          <!-- WhatsApp Card -->
+          <a href="https://wa.me/2349050106562" class="contact-card"
+            target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+            <div class="contact-card-icon" aria-hidden="true">&#128172;</div>
+            <div class="contact-card-text">
+              <h4>WhatsApp</h4>
+              <!-- Replace with real number -->
+              <p>+234 905 010 6562</p>
+              <p style="font-size:12px; color:var(--gray); font-weight:400; margin-top:4px;">
+                Fastest way to reach us — tap to start a chat
+              </p>
+            </div>
+          </a>
+
+          <!-- Phone Call Card -->
+          <a href="tel:+2349132359817" class="contact-card" aria-label="Call us">
+            <div class="contact-card-icon" aria-hidden="true">&#128222;</div>
+            <div class="contact-card-text">
+              <h4>Phone Call</h4>
+              <p>+234 913 235 9817</p>
+              <p style="font-size:12px; color:var(--gray); font-weight:400; margin-top:4px;">
+                Call us directly during business hours
+              </p>
+            </div>
+          </a>
+
+          <!-- Email Card -->
+          <a href="mailto:babatundesamad@gmail.com" class="contact-card" aria-label="Send email">
+            <div class="contact-card-icon" aria-hidden="true">&#128140;</div>
+            <div class="contact-card-text">
+              <h4>Email</h4>
+              <p>babatundesamad@gmail.com</p>
+              <p style="font-size:12px; color:var(--gray); font-weight:400; margin-top:4px;">
+                We reply to all emails within 24 hours
+              </p>
+            </div>
+          </a>
+
+          <!-- Address Card -->
+          <div class="contact-card">
+            <div class="contact-card-icon" aria-hidden="true">&#128205;</div>
+            <div class="contact-card-text">
+              <h4>Store Address</h4>
+              <!-- Replace with real address -->
+              <p>08 OGO-OLUWA, Omidele Junior Bread junction, behind ILORI COLLEGE<br />Ede, Osun State<br />Nigeria</p>
+            </div>
+          </div>
+
+          <!-- Business Hours Card -->
+          <div class="hours-card">
+            <h4>&#128336; Business Hours</h4>
+
+            <!-- data-day is used by JS to highlight today -->
+            <div class="hours-row" data-day="monday">
+              <span class="hours-day">Monday</span>
+              <span class="hours-time">9:00am – 7:00pm</span>
+            </div>
+            <div class="hours-row" data-day="tuesday">
+              <span class="hours-day">Tuesday</span>
+              <span class="hours-time">9:00am – 7:00pm</span>
+            </div>
+            <div class="hours-row" data-day="wednesday">
+              <span class="hours-day">Wednesday</span>
+              <span class="hours-time">9:00am – 7:00pm</span>
+            </div>
+            <div class="hours-row" data-day="thursday">
+              <span class="hours-day">Thursday</span>
+              <span class="hours-time">9:00am – 7:00pm</span>
+            </div>
+            <div class="hours-row" data-day="friday">
+              <span class="hours-day">Friday</span>
+              <span class="hours-time">9:00am – 7:00pm</span>
+            </div>
+            <div class="hours-row" data-day="saturday">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time">9:00am – 6:00pm</span>
+            </div>
+            <div class="hours-row" data-day="sunday">
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time">12:00pm – 5:00pm</span>
+            </div>
+          </div>
+
+        </div><!-- end .contact-info-panel -->
+      </div><!-- end .contact-layout -->
+    </section>
+
+
+    <!-- --------------------------------------------------------
+         GOOGLE MAPS SECTION
+         -------------------------------------------------------- -->
+    <section class="map-section" aria-label="Store location map">
+      <div class="section-header" style="margin-bottom:32px;">
+        <span class="section-eyebrow">Find Us</span>
+        <h2 class="section-title">
+          Our <span class="gold">Location</span>
+        </h2>
+      </div>
+
+      <div class="map-wrapper">
+        <!-- Store info overlay on the map -->
+        <div class="map-overlay">
+          <h4>&#128205; ASME Gadgets</h4>
+          <p>08 OGO-OLUWA, Omidele Junior Bread junction, behind ILORI COLLEGE, Ede<br />Osun State, Nigeria</p>
+          <a href="https://maps.app.goo.gl/neQxkNFENAuNufGL8"
+            target="_blank" rel="noopener"
+            style="font-size:12px; color:var(--gold); font-weight:600; margin-top:8px; display:block;">
+            Open in Google Maps &rarr;
+          </a>
+        </div>
+
+        <!--
+          GOOGLE MAPS EMBED:
+          To embed your exact store location:
+          1. Go to maps.google.com
+          2. Search for your store address
+          3. Click Share → Embed a map
+          4. Copy the <iframe> src URL and replace the one below
+
+          The current src shows Ede, Osun State as a placeholder.
+        -->
+        <iframe
+           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.6782263702094!2d4.419598600000006!3d7.7176322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10382b41c2248693%3A0xd61ae4f3e7b416!2sAS%20SAMAD%20MUILTISERVICES%20ENTERPRISE%20(ASME)!5e0!3m2!1sen!2sng!4v1782804078494!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          title="ASME Gadgets store location in Ede, Osun State"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          aria-label="Google Maps showing ASME Gadgets store location">
+        </iframe>
+      </div>
+    </section>
+
+
+    <!-- --------------------------------------------------------
+         SOCIAL MEDIA LINKS
+         -------------------------------------------------------- -->
+    <section aria-label="Follow us on social media">
+      <div class="section-header" style="padding: 0 5%; margin-bottom: 28px;">
+        <span class="section-eyebrow">Follow Us</span>
+        <h2 class="section-title">Find Us <span class="gold">Online</span></h2>
+        <p class="section-subtitle">
+          Follow for new arrivals, swap deals, tips, and behind-the-scenes content.
+        </p>
+      </div>
+
+      <div class="social-strip">
+        <!-- Replace # with real social media URLs -->
+        <a href="https://wa.me/2349050106562" class="social-big-link" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <span class="icon">&#128172;</span> WhatsApp
+        </a>
+        <a href="https://snapchat.com/t/aw3tGjUo" class="social-big-link" target="_blank" rel="noopener" aria-label="Snapchat">
+          <span class="icon">&#128247;</span> Snapchat
+        </a>
+        <a href="#" class="social-big-link" target="_blank" rel="noopener" aria-label="Facebook">
+          <span class="icon">&#128100;</span> Facebook
+        </a>
+        <a href="https://www.tiktok.com/@asmegadget?_r=1&_t=ZS-97dwinqBU3Q" class="social-big-link" target="_blank" rel="noopener" aria-label="TikTok">
+          <span class="icon">&#127926;</span> TikTok
+        </a>
+        <a href="#" class="social-big-link" target="_blank" rel="noopener" aria-label="Twitter / X">
+          <span class="icon">&#128488;</span> Twitter / X
+        </a>
+      </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta-section" style="margin-top: 0;" aria-labelledby="contact-cta">
+      <h2 id="contact-cta">Ready to Shop or <span class="gold">Swap?</span></h2>
+      <p>Come see us in Ede or browse our full collection online.</p>
+      <div class="cta-buttons">
+        <a href="phones.html" class="btn-primary">&#128241; Browse Phones</a>
+        <a href="swap.html" class="btn-secondary">&#8652; Swap Your Phone</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">ASME <span>Gadgets</span></div>
+        <p>Nigeria's trusted phone store in Ede, Osun State.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="WhatsApp">&#128172;</a>
+          <a href="https://snapchat.com/t/aw3tGjUo" class="social-link" aria-label="Snapchat">&#128247;</a>
+          <a href="#" class="social-link" aria-label="Facebook">&#128100;</a>
+          <a href="https://www.tiktok.com/@asmegadget?_r=1&_t=ZS-97dwinqBU3Q" class="social-link" aria-label="TikTok">&#127926;</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="phones.html">All Phones</a></li>
+          <li><a href="swap.html">Phone Swap</a></li>
+          <li><a href="accessories.html">Accessories</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="phones.html">Brand New Phones</a></li>
+          <li><a href="phones.html">UK Used Phones</a></li>
+          <li><a href="accessories.html">Chargers &amp; Cables</a></li>
+          <li><a href="accessories.html">Phone Cases</a></li>
+          <li><a href="accessories.html">AirPods &amp; Audio</a></li>
+          <li><a href="accessories.html">Smartwatches</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="icon">&#128205;</span><span>08 OGO-OLUWA, Omidele Junior Bread junction, behind ILORI COLLEGE, Ede, Osun State, Nigeria</span></div>
+        <div class="footer-contact-item"><span class="icon">&#128222;</span><a href="tel:+2349050106562">+234 905 010 6562</a></div>
+        <div class="footer-contact-item"><span class="icon">&#128140;</span><a href="mailto:lukmansamad756@gmail.com">lukmansamad756@gmail.com</a></div>
+        <div class="footer-contact-item"><span class="icon">&#128336;</span><span>Mon–Sat: 9am–7pm · Sun: 12–5pm</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <span class="gold">ASME Gadgets</span>. All rights reserved.</p>
+      <p>Designed & Developed by OlaTech.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" aria-label="Back to top">&#8679;</button>
+
+  <!-- Floating WhatsApp Button (always visible) -->
+  <a id="whatsapp-float"
+    href="https://wa.me/2349050106562?text=Hi%20ASME%20Gadgets!%20I%20have%20an%20enquiry."
+    target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with ASME Gadgets on WhatsApp">
+    &#128172;
+  </a>
+
+  <script src="js/script.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

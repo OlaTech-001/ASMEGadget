@@ -1,0 +1,1076 @@
+/* ============================================================
+   ASME GADGETS — Main Stylesheet
+   Color Palette:
+     --black:      #0a0a0a   (page background)
+     --dark:       #1a1a1a   (card / section bg)
+     --border:     #2a2a2a   (subtle borders)
+     --gold:       #c9a227   (primary accent)
+     --gold-light: #e8bf45   (hover / lighter gold)
+     --white:      #ffffff
+     --gray:       #999999   (muted text)
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --black:      #0a0a0a;
+  --dark:       #1a1a1a;
+  --border:     #2a2a2a;
+  --gold:       #c9a227;
+  --gold-light: #e8bf45;
+  --white:      #ffffff;
+  --gray:       #999999;
+  --radius:     12px;
+  --transition: 0.3s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+/* Remove default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding is included in width/height */
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling when clicking anchor links */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+/* hero image */
+.hero-img {
+  width: 80%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(201,162,39,0.25);
+
+}
+
+/* Make images responsive by default */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove underlines from links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove bullet points from lists */
+ul {
+  list-style: none;
+}
+
+/* ---------- Loading Screen ---------- */
+/* Covers the whole page while assets load */
+#loading-screen {
+  position: fixed;        /* stays in place even when scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;          /* above everything else */
+  transition: opacity 0.5s ease;
+}
+
+/* The gold spinning ring */
+.loader-ring {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-text {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Class added by JS to hide the loader */
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none; /* clicks pass through once invisible */
+}
+
+/* ---------- Navigation ---------- */
+/* Sticky nav stays at top when scrolling */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.85); /* semi-transparent black */
+  backdrop-filter: blur(12px);        /* frosted glass effect */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  transition: background var(--transition);
+}
+
+/* Logo area */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo .logo-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--black);
+}
+
+.nav-logo .logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-logo .logo-text span {
+  color: var(--gold); /* "Gadgets" in gold */
+}
+
+/* Navigation links row */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color var(--transition);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* Gold underline on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* "Get a Phone" CTA button in the nav */
+.nav-cta {
+  background: var(--gold);
+  color: var(--black) !important;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  transition: background var(--transition), transform var(--transition) !important;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.nav-cta::after {
+  display: none !important; /* no underline on this button */
+}
+
+.nav-cta:hover {
+  background: var(--gold-light) !important;
+  transform: translateY(-1px);
+  color: var(--black) !important;
+}
+
+/* Hamburger button (hidden on desktop, shown on mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Animate hamburger into an X when menu is open */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 5%;
+}
+
+/* Dark gradient background */
+.hero-bg {
+  position: absolute;
+  inset: 0; /* shorthand for top/right/bottom/left: 0 */
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1500 50%, #0a0a0a 100%);
+  z-index: 0;
+}
+
+/* Decorative diagonal gold slash — our signature element */
+.hero-slash {
+  position: absolute;
+  top: -10%;
+  right: 20%;
+  width: 3px;
+  height: 130%;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  transform: rotate(15deg);
+  opacity: 0.25;
+  z-index: 1;
+}
+
+/* Second slash for depth */
+.hero-slash-2 {
+  position: absolute;
+  top: -10%;
+  right: 25%;
+  width: 1px;
+  height: 130%;
+  background: linear-gradient(to bottom, transparent, var(--gold-light), transparent);
+  transform: rotate(15deg);
+  opacity: 0.12;
+  z-index: 1;
+}
+
+/* Hero text on the left */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+}
+
+/* Small "eyebrow" label above the headline */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Main headline */
+.hero-title {
+  font-size: clamp(42px, 7vw, 82px); /* scales with screen size */
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero-title .gold {
+  color: var(--gold);
+}
+
+/* Subtitle paragraph */
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--gray);
+  max-width: 440px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* Button group */
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap; /* wrap to next line on small screens */
+}
+
+/* Primary filled button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 162, 39, 0.35);
+}
+
+/* Secondary outline button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  transition: border-color var(--transition), transform var(--transition), background var(--transition);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+  background: rgba(201, 162, 39, 0.05);
+}
+
+/* Stats row in the hero */
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-item .stat-number {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -1px;
+}
+
+.stat-item .stat-label {
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Right side phone image area */
+.hero-image {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  text-align: center;
+}
+
+
+/* Large glowing circle behind the phone */
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translate(20%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Floating phone image */
+.hero-phone {
+  width: 280px;
+  filter: drop-shadow(0 30px 60px rgba(201,162,39,0.2));
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Gentle floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+/* ---------- Features Strip ---------- */
+/* The 4 icons below the hero */
+.features-strip {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 5%;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 1px;
+  background: var(--border); /* the gaps become the "dividers" */
+}
+
+.feature-item {
+  background: var(--dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 32px;
+  transition: background var(--transition);
+}
+
+.feature-item:hover {
+  background: #222;
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(201, 162, 39, 0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0; /* don't let it get smaller */
+}
+
+.feature-text h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.feature-text p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ---------- Section Shared Styles ---------- */
+/* Every section uses these for consistent spacing */
+.section {
+  padding: 90px 5%;
+}
+
+.section-alt {
+  background: var(--dark); /* alternating section bg */
+}
+
+/* Section heading group */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-title .gold {
+  color: var(--gold);
+}
+
+.section-subtitle {
+  color: var(--gray);
+  font-size: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ---------- Phone Cards / Products ---------- */
+.phones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.phone-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.phone-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201,162,39,0.2);
+}
+
+/* Image area at top of card */
+.card-image {
+  background: #111;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image img {
+  height: 180px;
+  object-fit: contain;
+  transition: transform var(--transition);
+}
+
+.phone-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+/* Badge on card image (e.g. "New", "UK Used") */
+.card-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.card-badge.used {
+  background: var(--border);
+  color: var(--gray);
+}
+
+/* Text info below the image */
+.card-info {
+  padding: 20px;
+}
+
+.card-brand {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.card-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.card-spec {
+  font-size: 12px;
+  color: var(--gray);
+  margin-bottom: 16px;
+}
+
+/* Price and button row at bottom of card */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.card-price span {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 400;
+}
+
+/* Small button on the card */
+.btn-card {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.btn-card:hover {
+  background: var(--gold-light);
+  transform: scale(1.05);
+}
+
+/* View All link below the grid */
+.view-all-wrap {
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ---------- Services Section ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--black);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 39, 0.5);
+}
+
+.service-icon {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* ---------- Why Choose Us ---------- */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.why-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.why-num {
+  font-size: 36px;
+  font-weight: 900;
+  color: rgba(201, 162, 39, 0.2); /* very faint gold number */
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 50px;
+}
+
+.why-text h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.why-text p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* ---------- Reviews ---------- */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.review-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  transition: transform var(--transition);
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Large decorative quotation mark */
+.review-card::before {
+  content: '\201C'; /* left double quotation mark " */
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-size: 80px;
+  color: rgba(201, 162, 39, 0.1);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+/* Star rating */
+.review-stars {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.review-text {
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Coloured initial avatar */
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-location {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* ---------- CTA Banner ---------- */
+.cta-section {
+  background: linear-gradient(135deg, #1a1500 0%, var(--black) 50%, #1a1500 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 90px 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Big faint text behind cta */
+.cta-section::before {
+  content: 'ASME';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 200px;
+  font-weight: 900;
+  color: rgba(201, 162, 39, 0.03);
+  letter-spacing: 20px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cta-section h2 {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+  position: relative;
+}
+
+.cta-section p {
+  color: var(--gray);
+  font-size: 16px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: #050505;
+  border-top: 1px solid var(--border);
+  padding: 70px 5% 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+
+.footer-brand .logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.footer-brand .logo-text span {
+  color: var(--gold);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 260px;
+  margin-bottom: 24px;
+}
+
+/* Social icon row */
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  width: 36px;
+  height: 36px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.social-link:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+/* Footer column headings */
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul a {
+  font-size: 13px;
+  color: var(--gray);
+  transition: color var(--transition);
+}
+
+.footer-col ul a:hover {
+  color: var(--gold);
+}
+
+/* Contact info in footer */
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.footer-contact-item .icon {
+  font-size: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Divider line and bottom bar */
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.footer-bottom .gold {
+  color: var(--gold);
+}
+
+/* ---------- Back To Top Button ---------- */
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 46px;
+  height: 46px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(201,162,39,0.4);
+  transition: opacity var(--transition), transform var(--transition);
+  opacity: 0;             /* hidden by default */
+  pointer-events: none;
+  z-index: 500;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#back-to-top:hover {
+  transform: translateY(-3px);
+  background: var(--gold-light);
+}
+
+/* ---------- Scroll Reveal Animation ---------- */
+/* Elements start invisible and slide up, then JS adds .revealed */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger child items inside a grid */
+.reveal-child {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal-child.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
